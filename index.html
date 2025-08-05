@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Numeric Data Viewer</title>
+</head>
+<body>
+  <h1>Data from data.json</h1>
+  <ul id="data-list"></ul>
+
+  <script>
+    fetch('data.json')
+      .then(response => response.json())
+      .then(data => {
+        const list = document.getElementById('data-list');
+        data.numbers.forEach(num => {
+          const li = document.createElement('li');
+          li.textContent = num;
+          list.appendChild(li);
+        });
+      })
+      .catch(err => console.error('Error loading data:', err));
+  </script>
+</body>
+</html>
